@@ -18,6 +18,7 @@ import {
   formatDateTime,
   getAuctionTiming,
 } from "@/lib/auction-format";
+import { closeExpiredAuctions } from "@/lib/close-auctions";
 import { getCurrentSession } from "@/lib/current-session";
 import { getProductDetailText } from "@/lib/product-details";
 
@@ -29,6 +30,8 @@ const errorMessages: Record<string, string> = {
   failed: "Không thể đặt giá lúc này.",
 };
 
+export const dynamic = "force-dynamic";
+
 export default async function AuctionDetailPage({
   params,
   searchParams,
@@ -37,6 +40,8 @@ export default async function AuctionDetailPage({
   searchParams?: Promise<{ error?: string; bid?: string }>;
 }) {
   const [{ id }, query] = await Promise.all([params, searchParams]);
+  await closeExpiredAuctions();
+
   const [auction, session] = await Promise.all([
     prisma.auction.findUnique({
       where: { id },
@@ -270,15 +275,23 @@ export default async function AuctionDetailPage({
             )}
           </Card>
 
-          {auction.winner ? (
+          {auction.status === "CLOSED" ? (
             <Card className="p-5">
               <h2 className="text-lg font-bold text-foreground">Kết quả</h2>
-              <p className="mt-2 text-sm text-muted-foreground">
-                Người thắng hiện tại:
-              </p>
-              <p className="mt-1 font-semibold text-foreground">
-                {auction.winner.name} - {auction.winner.email}
-              </p>
+              {auction.winner ? (
+                <>
+                  <p className="mt-2 text-sm text-muted-foreground">
+                    Người thắng:
+                  </p>
+                  <p className="mt-1 font-semibold text-foreground">
+                    {auction.winner.name} - {auction.winner.email}
+                  </p>
+                </>
+              ) : (
+                <p className="mt-2 text-sm text-muted-foreground">
+                  Chưa có người thắng.
+                </p>
+              )}
             </Card>
           ) : null}
         </aside>

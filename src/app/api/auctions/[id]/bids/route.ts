@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getSessionFromRequest } from "@/lib/admin-session";
 import { BidError, placeBid } from "@/lib/bids";
+import { closeExpiredAuctions } from "@/lib/close-auctions";
 
 function wantsJson(request: NextRequest) {
   return (
@@ -75,6 +76,10 @@ export async function POST(
     return NextResponse.redirect(url);
   } catch (error) {
     if (error instanceof BidError) {
+      if (error.code === "auction-closed") {
+        await closeExpiredAuctions();
+      }
+
       if (wantsJson(request)) {
         return NextResponse.json(
           { error: error.code, message: error.message },

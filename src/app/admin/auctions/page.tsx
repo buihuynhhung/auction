@@ -9,10 +9,13 @@ import {
   StatusBadge,
   statusLabel,
 } from "@/components/ui";
+import { closeExpiredAuctions } from "@/lib/close-auctions";
 import { prisma } from "@/lib/prisma";
 import { formatCurrency, formatDateTime } from "@/lib/admin-format";
 
 const statuses = Object.values(AuctionStatus);
+
+export const dynamic = "force-dynamic";
 
 export default async function AdminAuctionsPage({
   searchParams,
@@ -20,6 +23,8 @@ export default async function AdminAuctionsPage({
   searchParams?: Promise<{ error?: string; saved?: string }>;
 }) {
   const params = (await searchParams) ?? {};
+  await closeExpiredAuctions();
+
   const [auctions, items] = await Promise.all([
     prisma.auction.findMany({
       orderBy: { createdAt: "desc" },

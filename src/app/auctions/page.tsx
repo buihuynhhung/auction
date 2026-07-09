@@ -20,6 +20,7 @@ import {
   formatDateTime,
   getAuctionTiming,
 } from "@/lib/auction-format";
+import { closeExpiredAuctions } from "@/lib/close-auctions";
 import { getCurrentSession } from "@/lib/current-session";
 import { getProductDetailText } from "@/lib/product-details";
 
@@ -38,7 +39,11 @@ const filters: Array<{
   { label: "Đã kết thúc", value: "closed", statuses: ["CLOSED"] },
 ];
 
+export const dynamic = "force-dynamic";
+
 export default async function AuctionsPage({ searchParams }: AuctionsPageProps) {
+  await closeExpiredAuctions();
+
   const [rawParams, session] = await Promise.all([
     searchParams,
     getCurrentSession(),

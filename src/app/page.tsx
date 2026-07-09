@@ -17,12 +17,17 @@ import {
 } from "@/components/ui";
 import { prisma } from "@/lib/prisma";
 import { formatCurrency, getAuctionTiming } from "@/lib/auction-format";
+import { closeExpiredAuctions } from "@/lib/close-auctions";
 import { getCurrentSession } from "@/lib/current-session";
 import { getProductDetailText } from "@/lib/product-details";
 
 const publicAuctionStatuses = ["ACTIVE", "SCHEDULED", "CLOSED"] as const;
 
+export const dynamic = "force-dynamic";
+
 export default async function DashboardPage() {
+  await closeExpiredAuctions();
+
   const session = await getCurrentSession();
   const isGuest = !session;
 

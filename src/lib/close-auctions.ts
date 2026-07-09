@@ -69,58 +69,78 @@ export async function closeExpiredAuctions(
   now = new Date(),
   repository: CloseAuctionsRepository = prisma,
 ): Promise<CloseExpiredAuctionsResult> {
-  return repository.$transaction(
-    async (tx) => {
-      const expiredAuctions = await tx.auction.findMany({
-        where: {
-          status: AuctionStatus.ACTIVE,
-          endAt: { lte: now },
-        },
-        select: {
-          id: true,
-          bids: {
-            orderBy: [{ amount: "desc" }, { createdAt: "asc" }],
-            take: 1,
-            select: {
-              id: true,
-              userId: true,
-              amount: true,
-              createdAt: true,
+  return closeExpiredAuctionsWithRetry(now, repository);
+}
+
+async function closeExpiredAuctionsWithRetry(
+  now: Date,
+  repository: CloseAuctionsRepository,
+  attemptsLeft = 3,
+): Promise<CloseExpiredAuctionsResult> {
+  try {
+    return await repository.$transaction(
+      async (tx) => {
+        const expiredAuctions = await tx.auction.findMany({
+          where: {
+            status: AuctionStatus.ACTIVE,
+            endAt: { lte: now },
+          },
+          select: {
+            id: true,
+            bids: {
+              orderBy: [{ amount: "desc" }, { createdAt: "asc" }],
+              take: 1,
+              select: {
+                id: true,
+                userId: true,
+                amount: true,
+                createdAt: true,
+              },
             },
           },
-        },
-      });
+        });
 
-      const closedAuctions: ClosedAuctionResult[] = [];
+        const closedAuctions: ClosedAuctionResult[] = [];
 
-      for (const auction of expiredAuctions) {
-        const winningBid = auction.bids[0] ?? null;
+        for (const auction of expiredAuctions) {
+          const winningBid = auction.bids[0] ?? null;
 
-        await tx.auction.update({
-          where: { id: auction.id },
-          data: {
-            status: AuctionStatus.CLOSED,
-            closedAt: now,
+          await tx.auction.update({
+            where: { id: auction.id },
+            data: {
+              status: AuctionStatus.CLOSED,
+              closedAt: now,
+              winnerId: winningBid?.userId ?? null,
+              winningBidId: winningBid?.id ?? null,
+            },
+          });
+
+          closedAuctions.push({
+            auctionId: auction.id,
             winnerId: winningBid?.userId ?? null,
             winningBidId: winningBid?.id ?? null,
-          },
-        });
+            winningAmount: winningBid?.amount.toString() ?? null,
+          });
+        }
 
-        closedAuctions.push({
-          auctionId: auction.id,
-          winnerId: winningBid?.userId ?? null,
-          winningBidId: winningBid?.id ?? null,
-          winningAmount: winningBid?.amount.toString() ?? null,
-        });
-      }
+        return {
+          closedCount: closedAuctions.length,
+          closedAuctions,
+        };
+      },
+      {
+        isolationLevel: Prisma.TransactionIsolationLevel.Serializable,
+      },
+    );
+  } catch (error) {
+    const maybeCode = typeof error === "object" && error && "code" in error
+      ? String(error.code)
+      : "";
 
-      return {
-        closedCount: closedAuctions.length,
-        closedAuctions,
-      };
-    },
-    {
-      isolationLevel: Prisma.TransactionIsolationLevel.Serializable,
-    },
-  );
+    if (maybeCode === "P2034" && attemptsLeft > 1) {
+      return closeExpiredAuctionsWithRetry(now, repository, attemptsLeft - 1);
+    }
+
+    throw error;
+  }
 }

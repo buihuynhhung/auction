@@ -1,8 +1,13 @@
 import { Boxes, Gavel, ListChecks, PlusCircle, Users } from "lucide-react";
 import { Button, Card, CtaArrow, PageHeader, StatCard } from "@/components/ui";
 import { loadAdminSummary } from "@/lib/admin-session";
+import { closeExpiredAuctions } from "@/lib/close-auctions";
+
+export const dynamic = "force-dynamic";
 
 export default async function AdminPage() {
+  await closeExpiredAuctions();
+
   const summary = await loadAdminSummary();
 
   return (
