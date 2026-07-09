@@ -1,4 +1,5 @@
 import { CheckCircle2, PackagePlus } from "lucide-react";
+import { redirect } from "next/navigation";
 import { AppShell } from "@/components/app-shell";
 import { AlertBox, Button, Card, PageHeader } from "@/components/ui";
 import { getCurrentSession } from "@/lib/current-session";
@@ -6,6 +7,11 @@ import { prisma } from "@/lib/prisma";
 
 export default async function PlansPage() {
   const session = await getCurrentSession();
+
+  if (session?.mustChangePassword) {
+    redirect("/change-password");
+  }
+
   const user = session
     ? await prisma.user.findUnique({
         where: { id: session.id },

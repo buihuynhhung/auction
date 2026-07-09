@@ -59,6 +59,17 @@ export async function POST(
     return NextResponse.redirect(url);
   }
 
+  if (session.mustChangePassword) {
+    if (wantsJson(request)) {
+      return NextResponse.json(
+        { error: "must-change-password", message: "Password change is required." },
+        { status: 403 },
+      );
+    }
+
+    return NextResponse.redirect(new URL("/change-password", request.url));
+  }
+
   try {
     const result = await placeBid({
       auctionId: id,

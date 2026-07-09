@@ -40,6 +40,10 @@ export default async function SellerPage({
     redirect("/login?next=/seller");
   }
 
+  if (session.mustChangePassword) {
+    redirect("/change-password");
+  }
+
   const [user, items, auctions, bidCount] = await Promise.all([
     prisma.user.findUnique({
       where: { id: session.id },

@@ -37,6 +37,7 @@ export async function POST(request: NextRequest) {
     name: user.name,
     email: user.email,
     role: user.role,
+    mustChangePassword: user.mustChangePassword,
   });
 
   const response = NextResponse.redirect(new URL(nextPath, request.url));

@@ -8,6 +8,7 @@ type SessionUserRecord = {
   email: string;
   role: UserRole;
   isActive: boolean;
+  mustChangePassword: boolean;
 };
 
 export type SessionUserRepository = {
@@ -20,6 +21,7 @@ export type SessionUserRepository = {
         email: true;
         role: true;
         isActive: true;
+        mustChangePassword: true;
       };
     }): Promise<SessionUserRecord | null>;
   };
@@ -42,6 +44,7 @@ export async function getActiveSessionFromToken(
       email: true,
       role: true,
       isActive: true,
+      mustChangePassword: true,
     },
   });
 
@@ -54,5 +57,6 @@ export async function getActiveSessionFromToken(
     name: user.name,
     email: user.email,
     role: user.role,
+    mustChangePassword: user.mustChangePassword,
   };
 }

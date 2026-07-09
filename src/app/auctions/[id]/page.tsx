@@ -80,11 +80,14 @@ export default async function AuctionDetailPage({
   const timing = getAuctionTiming(auction.startAt, auction.endAt);
   const canBid =
     !!session &&
+    !session.mustChangePassword &&
     auction.status === "ACTIVE" &&
     timing.label === "Đang diễn ra";
   const error = query?.error ? errorMessages[query.error] : null;
   const bidMessage = session
-    ? "Phiên này hiện không nhận giá đặt mới."
+    ? session.mustChangePassword
+      ? "Bạn cần đổi mật khẩu trước khi tham gia đặt giá."
+      : "Phiên này hiện không nhận giá đặt mới."
     : "Đăng nhập hoặc đăng ký tài khoản để tham gia đặt giá.";
 
   return (

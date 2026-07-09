@@ -62,6 +62,12 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
         </Button>
       </form>
 
+      <div className="mt-3 text-center text-sm">
+        <Link href="/forgot-password" className="font-semibold text-primary">
+          Quên mật khẩu?
+        </Link>
+      </div>
+
       <div className="mt-5 rounded-md border border-border bg-surface-muted px-4 py-3 text-center text-sm text-muted-foreground">
         Chưa có tài khoản?{" "}
         <Link

@@ -8,6 +8,7 @@ export type SessionUser = {
   name: string;
   email: string;
   role: "ADMIN" | "EMPLOYEE";
+  mustChangePassword: boolean;
 };
 
 function getSecret() {
@@ -23,6 +24,7 @@ export async function createSessionToken(user: SessionUser) {
     name: user.name,
     email: user.email,
     role: user.role,
+    mustChangePassword: user.mustChangePassword,
   })
     .setProtectedHeader({ alg: "HS256" })
     .setSubject(user.id)
@@ -51,6 +53,7 @@ export async function verifySessionToken(token: string) {
       name: String(payload.name ?? ""),
       email: String(payload.email ?? ""),
       role,
+      mustChangePassword: Boolean(payload.mustChangePassword),
     } satisfies SessionUser;
   } catch {
     return null;

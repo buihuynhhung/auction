@@ -57,6 +57,7 @@ model User {
   role         UserRole  @default(EMPLOYEE)
   department   String?
   isActive     Boolean   @default(true)
+  mustChangePassword Boolean @default(false)
   sellerPlanActive Boolean @default(false)
   sellerPlanExpiresAt DateTime?
   createdAt    DateTime  @default(now())

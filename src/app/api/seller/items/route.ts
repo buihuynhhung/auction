@@ -43,6 +43,10 @@ export async function POST(request: NextRequest) {
     return NextResponse.redirect(new URL("/login?next=/seller", request.url));
   }
 
+  if (session.mustChangePassword) {
+    return NextResponse.redirect(new URL("/change-password", request.url));
+  }
+
   const user = await prisma.user.findUnique({
     where: { id: session.id },
     select: { sellerPlanActive: true, sellerPlanExpiresAt: true },

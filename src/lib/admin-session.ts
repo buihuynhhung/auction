@@ -17,7 +17,7 @@ export async function getSessionFromRequest(
 export async function requireAdminSession(request: NextRequest) {
   const session = await getSessionFromRequest(request);
 
-  if (!session || session.role !== "ADMIN") {
+  if (!session || session.mustChangePassword || session.role !== "ADMIN") {
     return null;
   }
 

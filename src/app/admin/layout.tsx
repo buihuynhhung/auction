@@ -13,6 +13,10 @@ export default async function AdminLayout({
     redirect("/login?next=/admin");
   }
 
+  if (session.mustChangePassword) {
+    redirect("/change-password");
+  }
+
   if (session.role !== "ADMIN") {
     redirect("/login?error=forbidden");
   }

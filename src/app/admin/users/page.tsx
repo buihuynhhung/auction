@@ -1,4 +1,4 @@
-import { ShieldCheck, Trash2, UserCog, Users } from "lucide-react";
+import { KeyRound, ShieldCheck, Trash2, UserCog, Users } from "lucide-react";
 import { AlertBox, Badge, Button, Card, PageHeader } from "@/components/ui";
 import { prisma } from "@/lib/prisma";
 import { formatDateTime } from "@/lib/admin-format";
@@ -6,6 +6,7 @@ import { getCurrentSession } from "@/lib/current-session";
 
 const errorMessages: Record<string, string> = {
   invalid: "Thao tác không hợp lệ.",
+  inactive: "Không thể tạo mật khẩu tạm cho tài khoản đã xóa.",
   "not-found": "Không tìm thấy người dùng.",
   "self-action": "Bạn không thể tự xóa hoặc tự hạ quyền quản trị của chính mình.",
 };
@@ -30,6 +31,7 @@ export default async function AdminUsersPage({
       email: true,
       role: true,
       isActive: true,
+      mustChangePassword: true,
       sellerPlanActive: true,
       sellerPlanExpiresAt: true,
       createdAt: true,
@@ -49,7 +51,7 @@ export default async function AdminUsersPage({
       <PageHeader
         eyebrow="Quản trị / Người dùng"
         title="Người dùng"
-        description="Quản lý quyền đăng bán, role và trạng thái tài khoản. Xóa người dùng là xóa mềm để giữ nguyên lịch sử đấu giá."
+        description="Quản lý role, quyền đăng bán, trạng thái tài khoản và cấp mật khẩu tạm khi người dùng quên mật khẩu."
         actions={
           <Button href="/admin" variant="secondary">
             Quay lại tổng quan
@@ -75,7 +77,7 @@ export default async function AdminUsersPage({
         </div>
 
         <div className="mt-4 overflow-x-auto">
-          <table className="w-full min-w-[1040px] border-separate border-spacing-0 text-left text-sm">
+          <table className="w-full min-w-[1120px] border-separate border-spacing-0 text-left text-sm">
             <thead>
               <tr className="text-muted-foreground">
                 <th className="border-b border-border py-3 pr-4 font-semibold">Tài khoản</th>
@@ -119,11 +121,16 @@ export default async function AdminUsersPage({
                       )}
                     </td>
                     <td className="border-b border-border px-4 py-4">
-                      {user.isActive ? (
-                        <Badge tone="success">Đang hoạt động</Badge>
-                      ) : (
-                        <Badge tone="danger">Đã xóa</Badge>
-                      )}
+                      <div className="flex flex-col gap-2">
+                        {user.isActive ? (
+                          <Badge tone="success">Đang hoạt động</Badge>
+                        ) : (
+                          <Badge tone="danger">Đã xóa</Badge>
+                        )}
+                        {user.mustChangePassword ? (
+                          <Badge tone="warning">Phải đổi mật khẩu</Badge>
+                        ) : null}
+                      </div>
                     </td>
                     <td className="border-b border-border px-4 py-4">
                       {sellerPlanActive ? (
@@ -164,6 +171,21 @@ export default async function AdminUsersPage({
                           >
                             <ShieldCheck className="h-4 w-4" />
                             Cập nhật role
+                          </Button>
+                        </form>
+
+                        <form
+                          action={`/api/admin/users/${user.id}/temporary-password`}
+                          method="post"
+                          className="flex justify-end"
+                        >
+                          <Button
+                            type="submit"
+                            variant="secondary"
+                            className={!user.isActive ? "pointer-events-none opacity-60" : ""}
+                          >
+                            <KeyRound className="h-4 w-4" />
+                            Tạo mật khẩu tạm
                           </Button>
                         </form>
 

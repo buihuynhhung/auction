@@ -31,6 +31,7 @@ async function tokenFor(role: UserRole = UserRole.ADMIN) {
     name: "Token Name",
     email: "token@example.com",
     role,
+    mustChangePassword: false,
   });
 }
 
@@ -41,6 +42,7 @@ test("returns active session using current database user fields", async () => {
     email: "current@example.com",
     role: UserRole.EMPLOYEE,
     isActive: true,
+    mustChangePassword: true,
   });
 
   const session = await getActiveSessionFromToken(
@@ -53,6 +55,7 @@ test("returns active session using current database user fields", async () => {
     name: "Current Name",
     email: "current@example.com",
     role: UserRole.EMPLOYEE,
+    mustChangePassword: true,
   });
 });
 
@@ -63,6 +66,7 @@ test("returns null when database user is inactive or missing", async () => {
     email: "inactive@example.com",
     role: UserRole.ADMIN,
     isActive: false,
+    mustChangePassword: false,
   });
   const missingRepository = new FakeSessionUserRepository(null);
 

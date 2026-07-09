@@ -33,9 +33,11 @@ export async function POST(request: NextRequest) {
     name: user.name,
     email: user.email,
     role: user.role,
+    mustChangePassword: user.mustChangePassword,
   });
 
-  const response = NextResponse.redirect(new URL(nextPath, request.url));
+  const redirectPath = user.mustChangePassword ? "/change-password" : nextPath;
+  const response = NextResponse.redirect(new URL(redirectPath, request.url));
   response.cookies.set(SESSION_COOKIE_NAME, token, {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
