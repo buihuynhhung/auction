@@ -12,6 +12,7 @@ English · [Tiếng Việt](./README.vi.md)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)
 ![Prisma](https://img.shields.io/badge/Prisma-6-2D3748?logo=prisma&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql&logoColor=white)
+![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
 
 </div>
 
@@ -29,6 +30,7 @@ English · [Tiếng Việt](./README.vi.md)
 - [How an auction works](#how-an-auction-works)
 - [Closing expired auctions](#closing-expired-auctions)
 - [Documentation](#documentation)
+- [License](#license)
 
 ## Overview
 
@@ -214,6 +216,10 @@ Invoke-RestMethod -Method Post -Uri http://localhost:3001/api/internal/close-exp
 - [Project map](./docs/PROJECT_MAP.md)
 - [Test matrix](./docs/TEST_MATRIX.md)
 - [Agent instructions](./AGENTS.md)
+
+## License
+
+Released under the [MIT License](./LICENSE).
 
 ---
 

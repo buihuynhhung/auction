@@ -12,6 +12,7 @@
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)
 ![Prisma](https://img.shields.io/badge/Prisma-6-2D3748?logo=prisma&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql&logoColor=white)
+![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
 
 </div>
 
@@ -29,6 +30,7 @@
 - [Một phiên đấu giá diễn ra thế nào](#một-phiên-đấu-giá-diễn-ra-thế-nào)
 - [Đóng các phiên đã hết hạn](#đóng-các-phiên-đã-hết-hạn)
 - [Tài liệu](#tài-liệu)
+- [Giấy phép](#giấy-phép)
 
 ## Tổng quan
 
@@ -214,6 +216,10 @@ Invoke-RestMethod -Method Post -Uri http://localhost:3001/api/internal/close-exp
 - [Bản đồ dự án](./docs/PROJECT_MAP.md)
 - [Ma trận kiểm thử](./docs/TEST_MATRIX.md)
 - [Hướng dẫn cho agent](./AGENTS.md)
+
+## Giấy phép
+
+Phát hành theo [Giấy phép MIT](./LICENSE).
 
 ---
 
