@@ -31,6 +31,7 @@ English · [Tiếng Việt](./README.vi.md)
 - [How an auction works](#how-an-auction-works)
 - [Closing expired auctions](#closing-expired-auctions)
 - [Documentation](#documentation)
+- [Contributing](#contributing)
 - [License](#license)
 
 ## Overview
@@ -217,6 +218,10 @@ Invoke-RestMethod -Method Post -Uri http://localhost:3001/api/internal/close-exp
 - [Project map](./docs/PROJECT_MAP.md)
 - [Test matrix](./docs/TEST_MATRIX.md)
 - [Agent instructions](./AGENTS.md)
+
+## Contributing
+
+Contributions are welcome! Read the [contributing guide](./CONTRIBUTING.md) before opening a pull request, and report security issues privately as described in [SECURITY.md](./SECURITY.md). See the [changelog](./CHANGELOG.md) for release history.
 
 ## License
 

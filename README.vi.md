@@ -31,6 +31,7 @@
 - [Một phiên đấu giá diễn ra thế nào](#một-phiên-đấu-giá-diễn-ra-thế-nào)
 - [Đóng các phiên đã hết hạn](#đóng-các-phiên-đã-hết-hạn)
 - [Tài liệu](#tài-liệu)
+- [Đóng góp](#đóng-góp)
 - [Giấy phép](#giấy-phép)
 
 ## Tổng quan
@@ -217,6 +218,10 @@ Invoke-RestMethod -Method Post -Uri http://localhost:3001/api/internal/close-exp
 - [Bản đồ dự án](./docs/PROJECT_MAP.md)
 - [Ma trận kiểm thử](./docs/TEST_MATRIX.md)
 - [Hướng dẫn cho agent](./AGENTS.md)
+
+## Đóng góp
+
+Mọi đóng góp đều được hoan nghênh! Hãy đọc [hướng dẫn đóng góp](./CONTRIBUTING.md) trước khi mở pull request, và báo lỗi bảo mật một cách riêng tư theo [SECURITY.md](./SECURITY.md). Xem [CHANGELOG](./CHANGELOG.md) để biết lịch sử phát hành.
 
 ## Giấy phép
 

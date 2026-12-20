@@ -1,31 +1,37 @@
 # Documentation Map
 
-This directory holds the project harness and any product contract derived from a
-future user-provided spec.
+This directory holds the technical documentation for the auction marketplace and the
+"harness" files that guide how humans and AI agents work on the codebase.
 
-## Main Files
+For setup and a feature overview, start with the root [README](../README.md)
+([Tiếng Việt](../README.vi.md)).
+
+## Application docs
+
+- `ARCHITECTURE.md`: current architecture, layers, modules and runtime surfaces.
+- `PROJECT_MAP.md`: where routes, APIs, business logic and data live.
+- `TEST_MATRIX.md`: which behaviors are covered by tests.
+- `GLOSSARY.md`: shared terms.
+
+## Harness docs
 
 - `HARNESS.md`: how humans and agents collaborate.
 - `FEATURE_INTAKE.md`: how prompts become tiny, normal, or high-risk work.
-- `ARCHITECTURE.md`: architecture discovery and boundary rules.
-- `TEST_MATRIX.md`: legacy proof map; current proof status is queried with
-  `scripts/bin/harness-cli query matrix`.
-- `HARNESS_BACKLOG.md`: legacy improvement list; current improvement records
-  are stored with `scripts/bin/harness-cli backlog`.
-- `GLOSSARY.md`: shared terms.
+- `CONTEXT_RULES.md`: what context agents should load for a task.
+- `TRACE_SPEC.md`: how agent execution traces are scored.
+- `HARNESS_BACKLOG.md`, `HARNESS_COMPONENTS.md`, `HARNESS_MATURITY.md`: harness
+  improvement list, components and maturity model.
 
 ## Folders
 
-- `product/`: current product truth, empty until a spec is derived.
+- `product/`: product notes.
 - `stories/`: feature packets and backlog.
 - `decisions/`: durable decisions and tradeoffs.
-- `demo/`: concrete walkthroughs that show how the harness transforms input
-  into agent-ready work.
-- `templates/`: reusable spec-intake, story, plan, decision, and validation
-  formats.
+- `templates/`: reusable spec-intake, story, plan, decision, and validation formats.
 
 ## Current State
 
-Harness v0 exists before implementation. These docs define how the project will
-grow; they do not imply that app code, tests, CI, or deployment automation exist
-yet.
+The application is implemented and released as v0.1.0 (see
+[CHANGELOG](../CHANGELOG.md)). Unit tests run with `npm test`, and GitHub Actions CI
+runs lint, tests and build on every push to `main` and every pull request.
+Deployment automation is not set up yet.
