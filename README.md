@@ -6,6 +6,7 @@
 
 English · [Tiếng Việt](./README.vi.md)
 
+[![CI](https://github.com/buihuynhhung/auction/actions/workflows/ci.yml/badge.svg)](https://github.com/buihuynhhung/auction/actions/workflows/ci.yml)
 ![Next.js](https://img.shields.io/badge/Next.js-15-000000?logo=nextdotjs&logoColor=white)
 ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
