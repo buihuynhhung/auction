@@ -221,7 +221,7 @@ Invoke-RestMethod -Method Post -Uri http://localhost:3001/api/internal/close-exp
 
 ## Contributing
 
-Contributions are welcome! Read the [contributing guide](./CONTRIBUTING.md) before opening a pull request, and report security issues privately as described in [SECURITY.md](./SECURITY.md). See the [changelog](./CHANGELOG.md) for release history.
+Contributions are welcome! Read the [contributing guide](./CONTRIBUTING.md) before opening a pull request, and report security issues privately as described in [SECURITY.md](./SECURITY.md). Everyone taking part is expected to follow the [Code of Conduct](./CODE_OF_CONDUCT.md). See the [changelog](./CHANGELOG.md) for release history.
 
 ## License
 

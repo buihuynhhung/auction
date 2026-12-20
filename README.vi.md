@@ -221,7 +221,7 @@ Invoke-RestMethod -Method Post -Uri http://localhost:3001/api/internal/close-exp
 
 ## Đóng góp
 
-Mọi đóng góp đều được hoan nghênh! Hãy đọc [hướng dẫn đóng góp](./CONTRIBUTING.md) trước khi mở pull request, và báo lỗi bảo mật một cách riêng tư theo [SECURITY.md](./SECURITY.md). Xem [CHANGELOG](./CHANGELOG.md) để biết lịch sử phát hành.
+Mọi đóng góp đều được hoan nghênh! Hãy đọc [hướng dẫn đóng góp](./CONTRIBUTING.md) trước khi mở pull request, và báo lỗi bảo mật một cách riêng tư theo [SECURITY.md](./SECURITY.md). Mọi người tham gia cần tuân thủ [Quy tắc ứng xử](./CODE_OF_CONDUCT.md). Xem [CHANGELOG](./CHANGELOG.md) để biết lịch sử phát hành.
 
 ## Giấy phép
 
